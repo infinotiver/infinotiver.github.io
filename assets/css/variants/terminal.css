@@ -173,9 +173,9 @@
 
 /* hero avatar */
 [data-v="terminal"] .hero-container {
-    
+
     align-items: last baseline;
-        
+
 }
 
 [data-v="terminal"] .hero-name {
@@ -267,6 +267,10 @@
 [data-v="terminal"] .work-item {
     padding: 0.75rem 0;
     border-bottom: 1px dotted var(--border);
+}
+
+[data-v="terminal"] #work .project-preview {
+    display: none;
 }
 
 [data-v="terminal"] .work-item:last-child {

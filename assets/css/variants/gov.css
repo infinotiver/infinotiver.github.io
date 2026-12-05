@@ -122,6 +122,12 @@
     padding: 1.25rem 0;
 }
 
+[data-v="gov"] #work .project-preview {
+    margin-bottom: 0.875rem;
+    border: 2px solid var(--g-dark);
+    box-shadow: 3px 3px 0 var(--g-dark);
+}
+
 [data-v="gov"] .work-item h3 {
     font-family: var(--fb);
     font-weight: 700;

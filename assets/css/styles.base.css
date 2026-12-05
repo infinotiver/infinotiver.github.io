@@ -215,6 +215,25 @@ main,
   border-bottom: 1px solid var(--border);
 }
 
+#work .project-preview {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 14rem);
+  min-width: 0;
+  aspect-ratio: 32 / 15;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+#work .project-preview>img,
+#work .project-preview>video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .work-item:last-child {
   border-bottom: none;
 }
@@ -224,6 +243,40 @@ main,
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.project-copy {
+  min-width: 0;
+}
+
+[data-v="default"] #work .work-item:not(:last-child) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+}
+
+[data-v="default"] #work .project-preview {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+[data-v="default"] #work .project-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* [data-v="default"] #work .work-item:nth-child(even) .project-preview {
+  grid-column: 2;
+}
+
+[data-v="default"] #work .work-item:nth-child(even) .project-copy {
+  grid-column: 1;
+} */
+/* cards without a preview image span fully cuz its a terrible sight otherwise*/
+[data-v="default"] #work .work-item:not(:last-child):not(:has(.project-preview)) {
+  display: block;
 }
 
 .work-item-link {
@@ -252,11 +305,19 @@ main,
   transition: opacity 0.15s ease;
 }
 
-[data-v="default"] .work-item-link .icon { opacity: 0; }
+[data-v="default"] .work-item-link .icon {
+  opacity: 0;
+}
+
 [data-v="default"] .work-item:hover .work-item-link .icon,
-[data-v="default"] .work-item:focus-within .work-item-link .icon { opacity: 1; }
+[data-v="default"] .work-item:focus-within .work-item-link .icon {
+  opacity: 1;
+}
+
 @media (hover: none) {
-  [data-v="default"] .work-item-link .icon { opacity: 1; }
+  [data-v="default"] .work-item-link .icon {
+    opacity: 1;
+  }
 }
 
 .work-item:hover .work-item-link h3 {
@@ -327,7 +388,6 @@ main,
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.55rem;
-  border: 1px solid var(--border);
   border-radius: var(--radius-btn);
   text-decoration: none;
 }
@@ -338,7 +398,9 @@ main,
   color: var(--fg);
 }
 
-.site-footer a.footer-archives:hover { border-color: var(--muted-2); }
+.site-footer a.footer-archives:hover {
+  border-color: var(--muted-2);
+}
 
 .footer-top {
   display: flex;
@@ -704,8 +766,9 @@ html.hint-seen #dock-bar .web-info {
     gap: 0.375rem;
   }
 }
+
 @media (hover: none) and (pointer: coarse) {
-    .site-footer > span:last-child {
-        display: none;
-    }
+  .site-footer>span:last-child {
+    display: none;
+  }
 }

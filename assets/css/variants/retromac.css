@@ -224,6 +224,22 @@
     border-bottom: 0;
 }
 
+[data-v="retromac"] #work .project-preview {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(14rem, 100%);
+    margin: 0.4rem 0 0.25rem;
+    padding: 3px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+[data-v="retromac"] #work .project-copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
 [data-v="retromac"] .work-item::before {
     content: "";
     grid-row: 1 / 4;
