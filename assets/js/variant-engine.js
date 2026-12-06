@@ -438,16 +438,11 @@
     const toggle = $("dock-toggle");
 
     // the dock hint is only for first-time visitors; hide it for good once the dock opens
-    const hint = document.querySelector("#dock-bar .web-info");
-    function dismissHint() {
-        if (!hint || hint.classList.contains("is-gone")) return;
-        try { localStorage.setItem("dock-hint-seen", "1"); } catch { }
-        hint.classList.add("is-fading");
-        setTimeout(() => hint.classList.add("is-gone"), 300);
-    }
+    // const hint = document.querySelector("#dock-bar .web-info");
     function setDockOpen(open) {
         if (!dock || !toggle) return;
-        if (open) dismissHint();
+        const hint = document.querySelector("#dock-bar .web-info");
+        if (open) hint?.classList.add("is-gone");
         dock.classList.toggle("is-open", open);
         dock.setAttribute("aria-hidden", String(!open));
         toggle.setAttribute("aria-expanded", String(open));

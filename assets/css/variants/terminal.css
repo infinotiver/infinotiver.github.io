@@ -25,11 +25,18 @@
 /* centered terminal screen */
 [data-v="terminal"] body.term-on {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
     height: 100dvh;
-    padding: 1rem;
+    padding: 0;
     overflow: hidden;
+}
+
+[data-v="terminal"] body.term-on .term-screen {
+    height: calc(100dvh - 1.875rem - 2rem);
+    max-height: none;
+    margin: 1rem auto;
 }
 
 .term-screen {
@@ -430,4 +437,11 @@
     [data-v="terminal"] .hero-name::after {
         animation: none;
     }
+}
+
+[data-v="terminal"] .status-banner {
+    flex: 0 0 auto;
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--fb);
 }

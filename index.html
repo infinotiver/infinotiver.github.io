@@ -85,13 +85,6 @@
                 l.blocking = "render";
                 document.head.appendChild(l);
             }
-
-            // hide the dock hint for returning visitors before first paint
-            try {
-                if (localStorage.getItem("dock-hint-seen")) {
-                    document.documentElement.classList.add("hint-seen");
-                }
-            } catch { }
         })();
     </script>
 
@@ -108,6 +101,9 @@
 </head>
 
 <body>
+    <div class="status-banner" role="status" aria-live="polite">
+        Focusing on academic commitments, so replies may be late—email if urgent. Thank you.
+    </div>
     <header class="site-nav">
         <a href="#home" class="nav-mark">
             <!-- not req anymore, img in hero section -->
@@ -176,15 +172,15 @@
 
             <ul class="work-list">
                 <li class="work-item">
-                        <div class="work-item-row">
-                            <h3>Tessarect Discord Bot</h3>
-                            <a class="work-code" href="https://github.com/infinotiver/tessarect-bot" target="_blank"
-                                rel="noopener"> <svg class="icon" aria-hidden="true">
-                                    <use href="assets/icons.svg#github"></use>
-                                </svg></a>
-                        </div>
-                        <p>A powerful moderation, economy and utility bot for your discord server.</p>
-                        <p class="work-stack">discord.py · mongodb</p>
+                    <div class="work-item-row">
+                        <h3>Tessarect Discord Bot</h3>
+                        <a class="work-code" href="https://github.com/infinotiver/tessarect-bot" target="_blank"
+                            rel="noopener"> <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#github"></use>
+                            </svg></a>
+                    </div>
+                    <p>A powerful moderation, economy and utility bot for your discord server.</p>
+                    <p class="work-stack">discord.py · mongodb</p>
                 </li>
 
                 <li class="work-item">
@@ -278,14 +274,14 @@
             <span>&copy; 2024&ndash;2026 infinotiver</span>
             <span class="footer-meta">
                 <code id="last-commit">--</code> · updated <span id="last-update">--</span>
-                <span>· <a class="footer-archives" href="navigator.html" aria-label="archives">archives</a></span>
+                <span>· <a class="footer-" href="navigator.html" aria-label="archives">archives</a></span>
             </span>
         </div>
         <span>cat: <button type="button" onclick="window.oneko && window.oneko.nextBreed()">change</button> <button
                 type="button" onclick="window.oneko && window.oneko.toggle()">show/hide</button></span>
     </footer>
     <div id="dock-bar">
-        <p class="web-info">this site picks a new look on each visit. try refreshing or explore styles</p>
+        <p class="web-info">This site changes its look on every visit. Try refreshing or explore styles.</p>
         <button id="ds" type="button">
             <svg class="icon" aria-hidden="true">
                 <use href="assets/icons.svg#share-nodes"></use>
